@@ -5,9 +5,10 @@ import "../styles/ShiftExchange.scss";
 
 function ShiftExchange() {
   const [currentShift, setCurrentShift] = useState("");
-  const [requestedShift, setRequestedShift] = useState("");
-  const [reason, setReason] = useState(""); // For custom reason
-  const [selectedReason, setSelectedReason] = useState(""); // Dropdown selected value
+  // Remove requestedShift since exchange is to all students, not specific shift
+  // const [requestedShift, setRequestedShift] = useState("");
+  const [reason, setReason] = useState("");
+  const [selectedReason, setSelectedReason] = useState("");
   const [status, setStatus] = useState("");
 
   const validReasons = [
@@ -18,14 +19,13 @@ function ShiftExchange() {
     "Other"
   ];
 
-  // Mock data for exchange requests
-  const exchangeRequests = [
+  // We'll mock exchange requests as if they were submitted by students
+  const [exchangeRequests, setExchangeRequests] = useState([
     {
       id: 1,
       name: "John Doe",
       status: "Pending",
       myShift: "Monday, 9:00 AM - 12:00 PM",
-      theirShift: "Wednesday, 2:00 PM - 5:00 PM",
       reason: "Medical Appointment"
     },
     {
@@ -33,15 +33,14 @@ function ShiftExchange() {
       name: "Jane Smith",
       status: "Approved",
       myShift: "Tuesday, 1:00 PM - 4:00 PM",
-      theirShift: "Thursday, 8:00 AM - 11:00 AM",
       reason: "Family Commitment"
     }
-  ];
+  ]);
 
   const handleSendRequest = (e) => {
     e.preventDefault();
 
-    if (!currentShift || !requestedShift || (!selectedReason && selectedReason !== "Other")) {
+    if (!currentShift || (!selectedReason && selectedReason !== "Other")) {
       return setStatus("Please fill in all required fields.");
     }
 
@@ -51,20 +50,27 @@ function ShiftExchange() {
       return setStatus("Please provide a reason for your shift request.");
     }
 
-    // Simulate API call
-    setTimeout(() => {
-      setStatus("✅ Request sent successfully!");
-      setCurrentShift("");
-      setRequestedShift("");
-      setSelectedReason("");
-      setReason("");
-    }, 500);
+    // Simulate adding new request to the list
+    const newRequest = {
+      id: exchangeRequests.length + 1,
+      name: "You", // or fetch real username if available
+      status: "Pending",
+      myShift: currentShift,
+      reason: finalReason
+    };
+
+    setExchangeRequests([...exchangeRequests, newRequest]);
+
+    setStatus("✅ Request sent successfully!");
+    setCurrentShift("");
+    setSelectedReason("");
+    setReason("");
   };
 
   return (
     <div className="shift-exchange-page">
       <h1>Shift Exchange</h1>
-      <p>Request to exchange shifts with other students</p>
+      <p>Request to exchange your shift. Your request will be visible to all students.</p>
 
       <div className="exchange-container">
         {/* Left Card: New Exchange Request */}
@@ -74,35 +80,21 @@ function ShiftExchange() {
           <form onSubmit={handleSendRequest}>
             <div className="form-group">
               <label>My Current Shift</label>
-              <select 
-                value={currentShift} 
+              <select
+                value={currentShift}
                 onChange={(e) => setCurrentShift(e.target.value)}
                 required
               >
                 <option value="">Select your shift</option>
-                <option value="mon-9am">Monday, 9:00 AM - 12:00 PM</option>
-                <option value="tue-1pm">Tuesday, 1:00 PM - 4:00 PM</option>
-                <option value="wed-2pm">Wednesday, 2:00 PM - 5:00 PM</option>
-                <option value="thu-8am">Thursday, 8:00 AM - 11:00 AM</option>
-                <option value="fri-10am">Friday, 10:00 AM - 1:00 PM</option>
+                <option value="Monday, 9:00 AM - 12:00 PM">Monday, 9:00 AM - 12:00 PM</option>
+                <option value="Tuesday, 1:00 PM - 4:00 PM">Tuesday, 1:00 PM - 4:00 PM</option>
+                <option value="Wednesday, 2:00 PM - 5:00 PM">Wednesday, 2:00 PM - 5:00 PM</option>
+                <option value="Thursday, 8:00 AM - 11:00 AM">Thursday, 8:00 AM - 11:00 AM</option>
+                <option value="Friday, 10:00 AM - 1:00 PM">Friday, 10:00 AM - 1:00 PM</option>
               </select>
             </div>
 
-            <div className="form-group">
-              <label>Requested Shift</label>
-              <select 
-                value={requestedShift} 
-                onChange={(e) => setRequestedShift(e.target.value)}
-                required
-              >
-                <option value="">Select requested shift</option>
-                <option value="mon-9am">Monday, 9:00 AM - 12:00 PM</option>
-                <option value="tue-1pm">Tuesday, 1:00 PM - 4:00 PM</option>
-                <option value="wed-2pm">Wednesday, 2:00 PM - 5:00 PM</option>
-                <option value="thu-8am">Thursday, 8:00 AM - 11:00 AM</option>
-                <option value="fri-10am">Friday, 10:00 AM - 1:00 PM</option>
-              </select>
-            </div>
+            {/* Remove requestedShift input */}
 
             <div className="form-group">
               <label>Reason for Shift Request</label>
@@ -148,17 +140,13 @@ function ShiftExchange() {
               {exchangeRequests.map((req) => (
                 <div key={req.id} className={`request-item ${req.status.toLowerCase()}`}>
                   <div className="request-header">
-                    <span className="request-name">With: {req.name}</span>
+                    <span className="request-name">From: {req.name}</span>
                     <span className={`status-badge ${req.status.toLowerCase()}`}>{req.status}</span>
                   </div>
                   <div className="shift-details">
                     <div className="shift-row">
                       <Calendar size={16} />
-                      <span>Your shift: {req.myShift}</span>
-                    </div>
-                    <div className="shift-row">
-                      <ArrowLeftRight size={16} />
-                      <span>Their shift: {req.theirShift}</span>
+                      <span>Shift: {req.myShift}</span>
                     </div>
                     <div className="shift-row">
                       <FileText size={16} />

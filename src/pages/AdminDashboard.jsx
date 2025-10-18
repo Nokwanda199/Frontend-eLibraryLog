@@ -9,7 +9,6 @@ function AdminDashboard() {
   const { reports } = useContext(ReportContext);
   const navigate = useNavigate();
 
-  // 🧪 Mock stats (you can expand these later)
   const stats = [
     {
       title: "Total Student Assistants",
@@ -33,7 +32,6 @@ function AdminDashboard() {
     },
   ];
 
-  // 🧠 Mock recent activity (mixing real reports + static items)
   const recentActivity = reports
     .map((r) => ({
       title: r.type,
@@ -89,6 +87,12 @@ function AdminDashboard() {
             </button>
             <button onClick={() => navigate("/admin/disruption")}>
               View Disruption Reports
+            </button>
+            <button
+              className="blue-button"
+              onClick={() => navigate("/admin/generatereport")}
+            >
+              Generate Report
             </button>
           </div>
         </div>

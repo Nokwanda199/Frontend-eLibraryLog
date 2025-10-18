@@ -71,7 +71,7 @@
     }
 
     .send-request-btn {
-       background: #990986;;
+      background: #3B82F6;
       color: white;
       border: none;
       border-radius: 10px;
@@ -86,7 +86,7 @@
       font-size: 16px;
 
       &:hover {
-         background: #da4bc6;;
+        background: #2563eb;
       }
 
       svg {
@@ -132,15 +132,15 @@
       border-left: 4px solid transparent;
 
       &.pending {
-        border-left-color: #3B82F6;
+        border-left-color: #dc2626; // red
       }
 
       &.approved {
-        border-left-color: #3B82F6;
+        border-left-color: #3b82f6; // blue
       }
 
       &.rejected {
-        border-left-color: #3B82F6;
+        border-left-color: #b91c1c;
       }
 
       .request-header {
@@ -162,18 +162,18 @@
           font-weight: 500;
 
           &.pending {
-            background: #fef3c7;
-            color: #f59e0b;
+            background: #fee2e2;
+            color: #dc2626;
           }
 
           &.approved {
-            background: #d1fae5;
-            color: #059669;
+            background: #dbeafe;
+            color: #3b82f6;
           }
 
           &.rejected {
-            background: #fee2e2;
-            color: #dc2626;
+            background: #fef2f2;
+            color: #b91c1c;
           }
         }
       }

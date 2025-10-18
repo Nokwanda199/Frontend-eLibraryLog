@@ -67,7 +67,7 @@
     }
 
     .submit-btn {
-       background: #990986;
+      background: #3b82f6;  // Blue background
       color: white;
       border: none;
       border-radius: 8px;
@@ -81,7 +81,7 @@
       gap: 8px;
 
       &:hover {
-        background: #5a67d8;
+        background: #2563eb;  // Darker blue on hover
       }
 
       &:disabled {

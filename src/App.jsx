@@ -5,6 +5,7 @@ import AdminLayout from "./components/AdminLayout";
 import { ReportProvider } from "./context/ReportContext";
 
 // Pages
+import Welcome from "./pages/Welcome";                // <-- Added import
 import StudentDashboard from "./pages/StudentDashboard";
 import UploadTimetable from "./pages/UploadTimetable";
 import ShiftExchange from "./pages/ShiftExchange";
@@ -22,13 +23,18 @@ import ReportDisruption from "./pages/ReportDisruption";
 import AdminManageStudentAssistant from "./pages/AdminManageStudentAssistant";
 import NotificationPage from "./pages/NotificationPage";
 import HoursWorked from "./pages/HoursWorked";
+import GenerateReport from "./pages/GenerateReport";
+
 function App() {
   return (
     <ReportProvider>
       <Router>
         <Routes>
+          {/* Welcome page route */}
+          <Route path="/welcome" element={<Welcome />} />
+
           {/* 🔐 Public / Login Routes */}
-          <Route path="/" element={<Login />} />
+          <Route path="/" element={<Welcome />} /> {/* Show welcome on root */}
           <Route path="/login" element={<Login />} />
 
           {/* 🧑‍💼 Admin Routes */}
@@ -64,7 +70,7 @@ function App() {
               </AdminLayout>
             }
           />
-            <Route
+          <Route
             path="/admin/managestudentassistant"
             element={
               <AdminLayout>
@@ -102,6 +108,14 @@ function App() {
             element={
               <AdminLayout>
                 <HoursWorked />
+              </AdminLayout>
+            }
+          />
+          <Route
+            path="/admin/generatereport"
+            element={
+              <AdminLayout>
+                <GenerateReport />
               </AdminLayout>
             }
           />

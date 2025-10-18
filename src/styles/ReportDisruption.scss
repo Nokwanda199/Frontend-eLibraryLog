@@ -88,7 +88,7 @@
   }
 
   .submit-btn {
-     background: #990986;
+    background: #3b82f6;  /* Blue background */
     color: #ffffff;
     border: none;
     border-radius: 10px;
@@ -103,7 +103,7 @@
     gap: 8px;
 
     &:hover {
-      background: #2563eb;
+      background: #2563eb;  /* Darker blue on hover */
       transform: translateY(-3px);
     }
   }

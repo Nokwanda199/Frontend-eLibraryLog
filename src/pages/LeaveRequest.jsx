@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Calendar, Send, FileText } from "lucide-react";
+import { Calendar, Send, FileText, Upload } from "lucide-react";
 import "../styles/LeaveRequest.scss";
 
 function LeaveRequest() {
@@ -7,16 +7,16 @@ function LeaveRequest() {
   const [startDate, setStartDate] = useState("");
   const [endDate, setEndDate] = useState("");
   const [reason, setReason] = useState("");
+  const [attachment, setAttachment] = useState(null);
   const [status, setStatus] = useState("");
 
-  // Get today's date in YYYY-MM-DD format
-  const today = new Date().toISOString().split("T")[0];
-
-  // Mock data for request history
-  const requestHistory = [
+  // Now requestHistory is stateful to allow changes
+  const [requestHistory, setRequestHistory] = useState([
     { id: 1, date: "2025-10-15", reason: "Medical appointment", status: "Pending" },
     { id: 2, date: "2025-09-28", reason: "Family emergency", status: "Approved" },
-  ];
+  ]);
+
+  const today = new Date().toISOString().split("T")[0];
 
   const handleSendRequest = (e) => {
     e.preventDefault();
@@ -29,17 +29,34 @@ function LeaveRequest() {
       return setStatus("Start date must be before end date.");
     }
 
-    setTimeout(() => {
-      setStatus("✅ Leave request submitted successfully!");
-      setLeaveType("");
-      setStartDate("");
-      setEndDate("");
-      setReason("");
-    }, 500);
+    // Here you can process the attachment if needed
+    if (attachment) {
+      console.log("Attached file:", attachment.name);
+    }
+
+    // Add the new request to the history list
+    const newRequest = {
+      id: Date.now(), // unique id
+      date: startDate,
+      reason,
+      status: "Pending",
+    };
+
+    setRequestHistory((prev) => [newRequest, ...prev]);
+    setStatus("✅ Leave request submitted successfully!");
+    setLeaveType("");
+    setStartDate("");
+    setEndDate("");
+    setReason("");
+    setAttachment(null);
   };
 
   const handleCancelRequest = (id) => {
     if (window.confirm("Are you sure you want to cancel this request?")) {
+      // Remove the request with matching id from the history
+      setRequestHistory((prevHistory) =>
+        prevHistory.filter((request) => request.id !== id)
+      );
       setStatus("✅ Request cancelled successfully!");
     }
   };
@@ -102,6 +119,22 @@ function LeaveRequest() {
                 rows="4"
                 required
               />
+            </div>
+
+            {/* File Upload */}
+            <div className="form-group">
+              <label>Attach Letter</label>
+              <input
+                type="file"
+                accept=".pdf,.jpg,.jpeg,.png"
+                onChange={(e) => setAttachment(e.target.files[0])}
+              />
+              {attachment && (
+                <p className="file-name">
+                  <Upload size={16} style={{ verticalAlign: "middle" }} />{" "}
+                  {attachment.name}
+                </p>
+              )}
             </div>
 
             <button type="submit" className="submit-request-btn">

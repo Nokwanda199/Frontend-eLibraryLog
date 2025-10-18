@@ -62,8 +62,6 @@
       border-radius: 10px;
       font-size: 15px;
       border: 1px solid #d1d5db;
-      background: #fff;
-      transition: all 0.2s ease;
 
       &:focus {
         outline: 2px solid #3b82f6;
@@ -74,20 +72,10 @@
     textarea {
       resize: vertical;
     }
-
-    // 👇 Specific styling for Leave Type dropdown
-    select {
-      appearance: none; // Remove default arrow styling
-      cursor: pointer;
-
-      &:hover {
-        border-color: #3b82f6;
-      }
-    }
   }
 
   .submit-request-btn {
-    background: #990986;
+    background: #3b82f6;
     color: white;
     font-weight: 600;
     padding: 14px;
@@ -101,7 +89,7 @@
     transition: all 0.2s ease;
 
     &:hover {
-      background: #d126ba;
+      background: #2563eb;
       transform: translateY(-2px);
       box-shadow: 0 4px 10px rgba(59, 130, 246, 0.4);
     }

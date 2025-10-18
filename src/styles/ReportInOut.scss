@@ -42,12 +42,12 @@
         font-weight: 500;
 
         &.working {
-           background: #990986;
+          background: #10b981;
           color: white;  // ✅ updated
         }
 
         &.not-reported {
-           background: #990986;
+          background: #3B82F6;
           color: white;  // ✅ updated
         }
       }
@@ -105,11 +105,11 @@
 
       .report-in-btn,
       .report-out-btn {
-         background: #eb51d6;  // ✅ button background
+        background: #3B82F6;  // ✅ button background
         color: white;
 
         &:hover:not(:disabled) {
-           background: #990986; // slightly darker on hover
+          background: #2563eb; // slightly darker on hover
         }
       }
     }
